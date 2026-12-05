@@ -10,7 +10,7 @@ Image Resizer is a lightweight desktop application for batch resizing images whi
 
 The application is designed for reducing the resolution and storage requirements of photos without modifying the original files.
 
-<p align="center">
+<p align="left">
   <img src="pics/main_gui.png"
        alt="Image Resizer main interface"
        width="500">
