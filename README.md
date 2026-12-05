@@ -13,7 +13,7 @@ The application is designed for reducing the resolution and storage requirements
 <p align="center">
   <img src="pics/main_gui.png"
        alt="Image Resizer main interface"
-       width="750">
+       width="500">
 </p>
 
 ## Features
