@@ -4,10 +4,17 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![GUI](https://img.shields.io/badge/GUI-PyQt5-green)
+[![License](https://img.shields.io/badge/license-GPL--3.0-orange)](LICENSE)
 
 Image Resizer is a lightweight desktop application for batch resizing images while preserving their original aspect ratio. It provides a graphical user interface built with PyQt5 and uses Pillow for image processing.
 
 The application is designed for reducing the resolution and storage requirements of photos without modifying the original files.
+
+<p align="center">
+  <img src="pics/main_gui.png"
+       alt="Image Resizer main interface"
+       width="750">
+</p>
 
 ## Features
 
@@ -23,6 +30,29 @@ The application is designed for reducing the resolution and storage requirements
 - Summary of processed, skipped and failed images, including storage savings in MB and percent.
 - Original files remain unchanged; existing destination files are skipped.
 - Custom application icon and Windows executable build script.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Resize options</b>
+    </td>
+    <td align="center" width="50%">
+      <b>Batch resizing results</b>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="pics/main_gui_resize_options.png"
+           alt="Resize options" width="100%">
+    </td>
+    <td>
+      <img src="pics/main_gui_converted_with_percent.png"
+           alt="Batch resizing results" width="100%">
+    </td>
+  </tr>
+</table>
 
 ## Supported image formats
 
