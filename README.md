@@ -1,21 +1,23 @@
 # Image Resizer
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![GUI](https://img.shields.io/badge/GUI-PyQt5-green)
 [![License](https://img.shields.io/badge/license-GPL--3.0-orange)](LICENSE)
-[![Download](https://img.shields.io/badge/Download-Latest%20Release-brightgreen)](https://github.com/jupeso70/image-resizer/releases/latest)
+[![Release](https://img.shields.io/badge/Release-Latest%20Release-brightgreen)](https://github.com/jupeso70/image-resizer/releases/latest)
 
 Image Resizer is a lightweight desktop application for batch resizing images while preserving their original aspect ratio. It provides a graphical user interface built with PyQt5 and uses Pillow for image processing.
 
 The application is designed for reducing the resolution and storage requirements of photos without modifying the original files.
 
 <p align="left">
-  <img src="pics/main_gui.png"
+  <img src="pics/screenshot_main_gui.png"
        alt="Image Resizer main interface"
        width="500">
 </p>
+
+Screenshots show the updated v1.1.0 interface.
 
 ## Features
 
@@ -27,7 +29,9 @@ The application is designed for reducing the resolution and storage requirements
 - Optional recursive processing with folder structure preservation.
 - Optional EXIF metadata preservation for supported formats.
 - High-quality LANCZOS resampling.
-- Progress bar and processing status.
+- Progress bar, processing status, elapsed time and estimated time remaining (ETA).
+- Cancel batch processing while retaining completed images.
+- Automatic restoration of folder paths, resize settings and window geometry.
 - Summary of processed, skipped and failed images, including storage savings in MB and percent.
 - Original files remain unchanged; existing destination files are skipped.
 - Custom application icon and Windows executable build script.
@@ -45,15 +49,22 @@ The application is designed for reducing the resolution and storage requirements
   </tr>
   <tr>
     <td>
-      <img src="pics/main_gui_resize_options.png"
+      <img src="pics/screenshot_processing_resize_options.png"
            alt="Resize options" width="100%">
     </td>
     <td>
-      <img src="pics/main_gui_converted_with_percent.png"
+      <img src="pics/screenshot_results.png"
            alt="Batch resizing results" width="100%">
     </td>
   </tr>
 </table>
+
+## New in v1.1.0
+
+- Mint-green interface, two-tone Segoe UI heading and graphical banner.
+- Help and Settings menus, About dialog and saved settings.
+- Restore default resize settings while retaining folder paths.
+- Cancel processing, elapsed time, ETA and cancellation summary.
 
 ## Supported image formats
 
@@ -97,7 +108,8 @@ python src/image_resizer.py
 4. Adjust JPEG / WebP quality if needed.
 5. Select optional settings for upscaling, subfolders and EXIF metadata.
 6. Click **Resize Images**.
-7. Review the processing summary.
+7. Optionally click **Cancel** to stop after the current image.
+8. Review the processing summary, including unprocessed images if cancelled.
 
 The source and destination must be different folders. Existing destination files are not overwritten. Use a new or empty destination folder when repeating a resize with different settings.
 
@@ -147,7 +159,7 @@ Alternatively, build manually:
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m PyInstaller --onefile --noconsole --name ImageResizer --icon=pics/icon.ico --add-data "pics/icon.ico;pics" src/image_resizer.py
+python -m PyInstaller --version-file version_info.txt --onefile --noconsole --name ImageResizer --icon=pics/icon.ico --add-data "pics/icon.ico;pics" --add-data "pics/image_resizer.png;pics" --add-data "pics/resizer_banner.png;pics" --add-data "USER_GUIDE.md;." --add-data "LICENSE;." src/image_resizer.py
 ```
 
 The executable is created at:
@@ -156,7 +168,7 @@ The executable is created at:
 dist/ImageResizer.exe
 ```
 
-The executable can run on a compatible Windows computer without a separate Python installation.
+The executable can run on a compatible Windows computer without a separate Python installation. Before distributing binaries, complete the checks in [Third-party notices](THIRD_PARTY_NOTICES.md) and test on a clean Windows system.
 
 ## Project structure
 
@@ -165,10 +177,15 @@ Image_resizer/
 ├── src/
 │   └── image_resizer.py
 ├── pics/
-│   └── icon.ico
+│   ├── icon.ico
+│   ├── image_resizer.png
+│   ├── resizer_banner.png
+│   └── screenshot_*.png
 ├── build_exe.bat
 ├── requirements.txt
 ├── README.md
+├── USER_GUIDE.md
+├── version_info.txt
 ├── LICENSE
 ├── .gitignore
 ├── CHANGELOG.md
@@ -184,6 +201,12 @@ Image_resizer/
 
 ## Version history
 
+### v1.1.0 — GUI and usability improvements
+
+- Updated graphical interface and About dialog.
+- Persistent settings and folder paths.
+- Batch cancellation, elapsed time and ETA.
+
 ### v1.0.0 — Initial public release
 
 - Batch image resizing with percentage and pixel-based modes.
@@ -194,12 +217,20 @@ Image_resizer/
 
 ## Feedback
 
-Bug reports and feature suggestions are welcome through GitHub Issues.
+Bug reports and feature suggestions are welcome through [GitHub Issues](https://github.com/jupeso70/image-resizer/issues).
+
+See the [User Guide](USER_GUIDE.md) and [Changelog](CHANGELOG.md) for more information.
 
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+Image Resizer is free and open-source software licensed under GPL-3.0-only. You are free to download, use, study, modify, build and redistribute it under the terms of the license. See [LICENSE](LICENSE). The software is provided without warranty.
 
 Copyright (C) 2026 [jupeso70](https://github.com/jupeso70).
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before distributing binaries.
+
+### About Image Resizer
+
+<p align="left">
+  <img src="pics/screenshot_about.png" alt="About Image Resizer v1.1.0" width="420">
+</p>
