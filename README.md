@@ -5,7 +5,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![GUI](https://img.shields.io/badge/GUI-PyQt5-green)
 [![License](https://img.shields.io/badge/license-GPL--3.0-orange)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-Latest%20Release-brightgreen)](https://github.com/jupeso70/image-resizer/releases/latest)
+[![Release](https://img.shields.io/github/v/release/jupeso70/image-resizer?color=brightgreen)](https://github.com/jupeso70/image-resizer/releases/latest)
 
 Image Resizer is a lightweight desktop application for batch resizing images while preserving their original aspect ratio. It provides a graphical user interface built with PyQt5 and uses Pillow for image processing.
 
